@@ -78,29 +78,36 @@ main {
 
 /* ===== TABLE STYLING ===== */
 
-.skill-detail table {
+/* ===== TABLE STYLING ===== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+.table-container table {
     width: 100%;
     border-collapse: collapse;
-    margin: 25px 0;
     background: #ffffff;
 }
 
-.skill-detail th,
-.skill-detail td {
+.table-container th,
+.table-container td {
     border: 1px solid #d8c9e8;
     padding: 14px;
     text-align: left;
 }
 
-.skill-detail th {
+.table-container th {
     background: #35105f;
     color: #ffffff;
 }
 
-.skill-detail td {
+.table-container td {
     color: #555555;
 }
 
-.skill-detail tr:nth-child(even) {
+.table-container tr:nth-child(even) {
     background: #f7f3fc;
 }
