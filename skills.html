@@ -117,6 +117,149 @@
 </section>
 
 
+<section id="data-analysis" class="skill-detail">
+
+    <h2>Data Analysis</h2>
+
+    <h3>Using Pandas</h3>
+
+    <ol>
+        <li>Download the Anaconda application.</li>
+        <li>Click on Jupyter Notebook.</li>
+        <li>Create a new folder.</li>
+        <li>Then create a new IPYNB file.</li>
+        <li>Pandas is part of the Python library, the same as Matplotlib and NumPy.</li>
+    </ol>
+
+    <p>When using Pandas, you start by importing the library.</p>
+
+    <ul>
+        <li>Import pandas</li>
+        <li>Import numpy as np</li>
+    </ul>
+
+    <h3>Common commands when you have a DataFrame</h3>
+
+
+<ol>
+    <li>Once the DataFrame is created, you can read it using:
+        <code>df = pd.read_csv('learners_enrollment.csv')</code>
+    </li>
+
+    <li><code>df.shape</code> shows how many rows and columns there are.</li>
+
+    <li><code>df.head()</code> displays the first 5 rows. You can add a number inside the brackets to choose how many rows to display.</li>
+
+    <li><code>df.tail(7)</code> displays the last 7 rows.</li>
+
+    <li><code>df.dtypes</code> shows the data types in the dataset, e.g. int and str.</li>
+
+    <li><code>type(df)</code> shows the type of DataFrame.</li>
+
+    <li><code>df.columns</code> gives the list of columns.</li>
+
+    <li><code>df.info()</code> shows information about the columns.</li>
+
+    <li><code>df["course"]</code> selects one column.</li>
+
+    <li><code>df[["course", "level", "city", "gender"]]</code> selects multiple columns.</li>
+
+    <li><code>df[df["course"] == "Python"]</code> selects rows with a specific value in a column.</li>
+
+    <li><code>df[df["column"] &gt; number]</code> selects rows where a column has values greater than a specified number.</li>
+
+    <li><code>df[(df["attendance_pct"] &gt; 55) | (df["course"] == "Python")]</code> selects rows that meet either condition.</li>
+
+    <li><code>df[(df["attendance_pct"] &gt; 55) &amp; (df["course"] == "Python")]</code> selects rows that meet both conditions.</li>
+
+    <li><code>df.sort_values(by="column_name")</code> sorts the DataFrame by a selected column.</li>
+
+    <li><code>ascending=True</code> sorts from lowest to highest.</li>
+
+    <li><code>ascending=False</code> sorts from highest to lowest.</li>
+
+    <li><code>df[["course", "level", "city", "gender"]].head()</code> displays the first rows of selected columns.</li>
+
+    <li><code>df.iloc[0]</code> displays the values for a particular index using its position.</li>
+
+    <li><code>df.loc[0:6, ["full_name", "department", "attendance_pct", "study_hours"]]</code> displays selected rows and columns using their labels.</li>
+</ol>
+
+</section>
+
+
+
+<section id="backend" class="skill-detail">
+
+    <h2>Backend Development</h2>
+
+    <h3>APIs</h3>
+
+    <p>
+        In this section I learnt how to use FastAPI and used it
+        to create some messages like the 404, 200 and 500.
+    </p>
+
+    <h3>What is FastAPI?</h3>
+
+    <p>
+        FastAPI is a modern, fast web framework for building
+        APIs with Python. It is based on standard Python
+        type hints.
+    </p>
+
+    <h3>What does it look like?</h3>
+
+    <p>Quick FastAPI code looks like this:</p>
+
+    <pre><code>
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def read_root():
+    return {"message": "Hello World"}
+    </code></pre>
+
+    <h3>Breakdown of the code</h3>
+
+    <ul>
+        <li>
+            @app.get("/") is the decorator. It tells FastAPI
+            which function handles requests to the main
+            web address using the HTTP GET method.
+        </li>
+        <li>
+            def read_root(): is the function that runs when
+            a user or application visits that path.
+        </li>
+        <li>
+            return {"message": "Hello World"} is the response.
+            FastAPI converts this Python dictionary into JSON.
+        </li>
+    </ul>
+
+    <h3>HTTP Status Codes</h3>
+
+    <p>
+        They are sent by the web server to tell your browser
+        or app whether a web request was successful or
+        whether an error occurred.
+    </p>
+
+    <h3>The 5 Categories of HTTP Status Codes</h3>
+
+    <ul>
+        <li>1xx – Informational: The request was received and the process is continuing.</li>
+        <li>2xx – Success: The action was successfully received, understood and accepted.</li>
+        <li>3xx – Redirection: Further action is needed to complete the request.</li>
+        <li>4xx – Client Error: The request contains an error or cannot be fulfilled.</li>
+        <li>5xx – Server Error: The server failed to fulfil an apparently valid request.</li>
+    </ul>
+
+</section>
+
 
     </main>
 
