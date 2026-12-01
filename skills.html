@@ -185,6 +185,678 @@
     <li><code>df.loc[0:6, ["full_name", "department", "attendance_pct", "study_hours"]]</code> displays selected rows and columns using their labels.</li>
 </ol>
 
+<h3>Filtering and Querying Data</h3>
+
+<p><strong>1. df.query()</strong></p>
+<p>
+    The query() method filters rows using a condition written
+    as a string. It makes filtering easier to read.
+</p>
+
+<pre><code>df.query('course == "Python"')</code></pre>
+
+<p>
+    Example: This displays only learners whose course is Python.
+</p>
+
+<p><strong>2. Creating a Weighted Score</strong></p>
+<p>
+    This calculates a new score using three different measures:
+    quiz score (50%), attendance (30%) and completed assignments (20%).
+</p>
+
+<pre><code>df["weighted_score"] = (
+    df["quiz_score"] * 0.5 +
+    df["attendance_pct"] * 0.3 +
+    (df["assignments_completed"] / 10) * 100 * 0.2
+).round(2)</code></pre>
+
+<p>
+    Example: If a learner has a quiz score of 80, attendance of
+    90% and completed 8 assignments out of 10, the weighted
+    score will be 84.00.
+</p>
+
+<p><strong>3. Selecting the New Column</strong></p>
+
+<pre><code>df[[
+    "attendance_pct",
+    "quiz_score",
+    "assignments_completed",
+    "weighted_score"
+]].head()</code></pre>
+
+<p>
+    This displays the first five rows of the selected columns,
+    including the new weighted_score column.
+</p>
+
+<h3>Applying Functions and Counting Values</h3>
+
+<p><strong>1. .apply()</strong></p>
+<p>
+    The apply() method applies a function to each value in a
+    Series or along a selected DataFrame axis.
+</p>
+
+<pre><code>df["course"].apply(str.upper)</code></pre>
+
+<p>
+    Example: Converts course names to uppercase.
+</p>
+
+<p><strong>2. lambda x</strong></p>
+<p>
+    A lambda function is a small anonymous function. The x
+    represents the value passed into the function.
+</p>
+
+<pre><code>df["quiz_score"].apply(lambda x: x + 5)</code></pre>
+
+<p>
+    Example: Adds 5 to each quiz score. This creates a result
+    Series; it does not change the original column by itself.
+</p>
+
+<p><strong>3. .assign()</strong></p>
+<p>
+    The assign() method creates a new column or updates an
+    existing column while returning a new DataFrame.
+</p>
+
+<pre><code>df.assign(
+    bonus_score=df["quiz_score"] + 5
+)</code></pre>
+
+<p>
+    Example: Creates a bonus_score column containing each
+    learner's quiz score plus 5.
+</p>
+
+<p><strong>4. .value_counts()</strong></p>
+<p>
+    The value_counts() method counts how many times each
+    unique value appears in a column.
+</p>
+
+<pre><code>df["course"].value_counts()</code></pre>
+
+<p>
+    Example: Counts how many learners are enrolled in each course.
+</p>
+
+<pre><code>df["course"].value_counts(normalize=True).mul(100).round(2)</code></pre>
+
+<p>
+    Example: Calculates the percentage of learners in each course,
+    rounded to two decimal places.
+</p>
+
+<h3>Handling Missing Data</h3>
+
+<p><strong>1. .isna()</strong></p>
+<p>
+    The isna() method identifies missing values in a DataFrame.
+    It returns True where a value is missing and False where
+    a value is present.
+</p>
+
+<pre><code>df.isna()</code></pre>
+
+<p>
+    Example: Checks every cell in the dataset for missing values.
+</p>
+
+<pre><code>df.isna().sum()</code></pre>
+
+<p>
+    Example: Counts the number of missing values in each column.
+</p>
+
+<p><strong>2. .dropna()</strong></p>
+<p>
+    The dropna() method removes rows or columns containing
+    missing values. By default, it removes rows.
+</p>
+
+<pre><code>df.dropna()</code></pre>
+
+<p>
+    Example: Returns a DataFrame without rows containing missing values.
+</p>
+
+<p><strong>3. .fillna()</strong></p>
+<p>
+    The fillna() method replaces missing values with a value
+    that you specify.
+</p>
+
+<pre><code>df["quiz_score"].fillna(0)</code></pre>
+
+<p>
+    Example: Replaces missing quiz scores with 0 in the returned
+    Series. It does not automatically update the original DataFrame.
+</p>
+
+<h3>Working with Data Types</h3>
+
+<p><strong>4. .astype()</strong></p>
+<p>
+    The astype() method changes the data type of a column.
+</p>
+
+<pre><code>df["quiz_score"].astype(float)</code></pre>
+
+<p>
+    Example: Converts quiz_score values into decimal numbers.
+</p>
+
+<p><strong>5. .dtypes</strong></p>
+<p>
+    The dtypes attribute displays the data type of each column.
+</p>
+
+<pre><code>df.dtypes</code></pre>
+
+<p>
+    Example: Shows whether columns contain integers, decimal
+    numbers, text or dates.
+</p>
+
+<p><strong>6. pd.to_datetime()</strong></p>
+<p>
+    This function converts a column into a date and time format,
+    allowing you to work with dates.
+</p>
+
+<pre><code>df["start_date"] = pd.to_datetime(df["start_date"])</code></pre>
+
+<p>
+    Example: Converts the start_date column into datetime values
+    so you can extract years, months and days.
+</p>
+
+<h3>Data Summaries and Grouping</h3>
+
+<p><strong>1. .describe()</strong></p>
+<p>
+    The describe() method provides statistical information
+    about numerical columns, including count, mean, standard
+    deviation, minimum, maximum and quartiles.
+</p>
+
+<pre><code>df.describe()</code></pre>
+
+<p>
+    Example: Summarises the numerical information in the dataset.
+</p>
+
+<p><strong>2. .count()</strong></p>
+<p>
+    The count() method counts the number of non-missing values
+    in each column.
+</p>
+
+<pre><code>df.count()</code></pre>
+
+<p>
+    Example: Shows how many entries are available in each column,
+    excluding missing values.
+</p>
+
+<p><strong>3. pd.crosstab()</strong></p>
+<p>
+    The crosstab() function creates a frequency table showing
+    the relationship between two or more categorical variables.
+</p>
+
+<pre><code>pd.crosstab(df["course"], df["gender"])</code></pre>
+
+<p>
+    Example: Compares the number of learners in each course
+    according to gender.
+</p>
+
+<p><strong>4. .groupby()</strong></p>
+<p>
+    The groupby() method groups rows that share the same value
+    in a selected column. You can then calculate summaries
+    for each group.
+</p>
+
+<pre><code>df.groupby("course")["quiz_score"].mean()</code></pre>
+
+<p>
+    Example: Calculates the average quiz score for each course.
+</p>
+
+<p><strong>5. .agg()</strong></p>
+<p>
+    The agg() method performs multiple summary calculations,
+    such as mean, maximum, minimum and count.
+</p>
+
+<pre><code>df.groupby("course").agg({
+    "quiz_score": ["mean", "max", "min"],
+    "attendance_pct": "mean"
+})</code></pre>
+
+<p>
+    Example: Calculates the average, highest and lowest quiz
+    scores for each course, as well as average attendance.
+</p>
+
+<h3>Sorting, Renaming and Categorising Data</h3>
+
+<p><strong>1. .sort_values()</strong></p>
+<p>
+    The sort_values() method arranges rows according to
+    the values in a selected column.
+</p>
+
+<pre><code>df.sort_values(
+    by="quiz_score",
+    ascending=False
+)</code></pre>
+
+<p>
+    Example: Sorts learners from the highest quiz score
+    to the lowest.
+</p>
+
+<p><strong>2. .rename()</strong></p>
+<p>
+    The rename() method changes column names or index labels
+    without changing the actual data.
+</p>
+
+<pre><code>df.rename(columns={
+    "quiz_score": "exam_score"
+})</code></pre>
+
+<p>
+    Example: Changes the quiz_score column name to exam_score
+    in the returned DataFrame.
+</p>
+
+<p><strong>3. pd.cut()</strong></p>
+<p>
+    The cut() function divides numerical values into
+    categories or intervals.
+</p>
+
+<pre><code>df["attendance_band"] = pd.cut(
+    df["attendance_pct"],
+    bins=[0, 50, 75, 100],
+    labels=["Low", "Medium", "High"],
+    include_lowest=True
+)</code></pre>
+
+<p>
+    Example: Groups attendance percentages into Low, Medium
+    and High categories.
+</p>
+
+<h3>Combining DataFrames</h3>
+
+<p><strong>1. pd.merge()</strong></p>
+<p>
+    The merge() function combines two DataFrames using a
+    shared column or key. It works similarly to joining
+    tables in a database.
+</p>
+
+<p><strong>Inner Merge</strong></p>
+
+<pre><code>pd.merge(
+    df1,
+    df2,
+    on="learner_id",
+    how="inner"
+)</code></pre>
+
+<p>
+    Example: Keeps only learners whose learner_id appears
+    in both DataFrames.
+</p>
+
+<p><strong>Left Merge</strong></p>
+
+<pre><code>pd.merge(
+    df1,
+    df2,
+    on="learner_id",
+    how="left"
+)</code></pre>
+
+<p>
+    Example: Keeps every learner from df1 and adds matching
+    information from df2. Unmatched values from df2 become missing.
+</p>
+
+<p><strong>Right Merge</strong></p>
+
+<pre><code>pd.merge(
+    df1,
+    df2,
+    on="learner_id",
+    how="right"
+)</code></pre>
+
+<p>
+    Example: Keeps every learner from df2 and adds matching
+    information from df1.
+</p>
+
+<p><strong>Outer Merge</strong></p>
+
+<pre><code>pd.merge(
+    df1,
+    df2,
+    on="learner_id",
+    how="outer"
+)</code></pre>
+
+<p>
+    Example: Keeps all learner IDs from both DataFrames,
+    including those without a match.
+</p>
+
+<p><strong>2. pd.concat()</strong></p>
+<p>
+    The concat() function combines DataFrames by placing
+    them above or beside each other.
+</p>
+
+<pre><code>pd.concat([df1, df2])</code></pre>
+
+<p>
+    Example: Places the rows of df2 underneath the rows of df1.
+    By default, concatenation happens along rows (axis=0).
+</p>
+
+<pre><code>pd.concat([df1, df2], axis=1)</code></pre>
+
+<p>
+    Example: Places the columns of df2 beside the columns of df1.
+</p>
+
+<h3>Reshaping Data and Removing Duplicates</h3>
+
+<p><strong>1. .melt()</strong></p>
+<p>
+    The melt() method changes a DataFrame from a wide format
+    into a long format. It turns selected columns into rows.
+</p>
+
+<pre><code>df.melt(
+    id_vars=["full_name"],
+    value_vars=["quiz_score", "attendance_pct"],
+    var_name="measure",
+    value_name="score"
+)</code></pre>
+
+<p>
+    Example: Keeps each learner's name and converts quiz_score
+    and attendance_pct into rows under measure and score.
+</p>
+
+<p><strong>2. .duplicated()</strong></p>
+<p>
+    The duplicated() method identifies repeated rows or
+    repeated values. It returns True for duplicates and
+    False for other entries.
+</p>
+
+<pre><code>df.duplicated()</code></pre>
+
+<p>
+    Example: Checks whether entire rows are repeated.
+</p>
+
+<pre><code>df.duplicated(subset=["learner_id"])</code></pre>
+
+<p>
+    Example: Checks for repeated learner IDs.
+</p>
+
+<pre><code>df.drop_duplicates()</code></pre>
+
+<p>
+    Example: Returns a DataFrame with duplicate rows removed.
+</p>
+
+<h3>Working with Dates and Time</h3>
+
+<p><strong>3. .dt.day_name()</strong></p>
+<p>
+    The day_name() method extracts the day of the week
+    from a datetime column.
+</p>
+
+<pre><code>df["start_date"].dt.day_name()</code></pre>
+
+<p>
+    Example: Displays the weekday for each learner's start date,
+    such as Monday or Friday.
+</p>
+
+<p><strong>4. .dt.year</strong></p>
+<p>
+    The year attribute extracts the year from a datetime column.
+</p>
+
+<pre><code>df["start_date"].dt.year</code></pre>
+
+<p>
+    Example: Displays the year each learner started.
+</p>
+
+<p><strong>5. Resampling</strong></p>
+<p>
+    Resampling groups date-based data into regular time periods,
+    such as days, weeks, months or business months. It is useful
+    for analysing changes over time.
+</p>
+
+<pre><code>monthly_enrolments = (
+    df.set_index("start_date")
+      .resample("BME")
+      .size()
+)</code></pre>
+
+<p>
+    Example: Counts the number of learner enrolments in each
+    business month. BME means business month end.
+</p>
+
+<h3>Pivot Tables and Conditional Selection</h3>
+
+<p><strong>1. pd.pivot_table()</strong></p>
+<p>
+    The pivot_table() function summarises data by arranging
+    values into rows and columns. It can calculate statistics
+    such as averages, totals and counts.
+</p>
+
+<pre><code>pd.pivot_table(
+    df,
+    values="quiz_score",
+    index="course",
+    columns="gender",
+    aggfunc="mean"
+)</code></pre>
+
+<p>
+    Example: Displays the average quiz score for each course,
+    separated by gender.
+</p>
+
+<p><strong>2. np.select()</strong></p>
+<p>
+    The select() function from NumPy applies different results
+    depending on which conditions are met. It is useful when
+    creating categories using multiple conditions.
+</p>
+
+<pre><code>conditions = [
+    df["attendance_pct"] >= 80,
+    df["attendance_pct"] >= 50
+]
+
+choices = ["High", "Medium"]
+
+df["attendance_band"] = np.select(
+    conditions,
+    choices,
+    default="Low"
+)</code></pre>
+
+<p>
+    Example: Classifies attendance as High (80% or above),
+    Medium (50% to below 80%) or Low (below 50%).
+</p>
+
+<h3>Copying DataFrames</h3>
+
+<p><strong>3. .copy()</strong></p>
+<p>
+    The copy() method creates a separate copy of a DataFrame.
+    This allows you to work on the copied data without directly
+    changing the original DataFrame.
+</p>
+
+<pre><code>df_clean = df.copy()</code></pre>
+
+<p>
+    Example: Creates a separate DataFrame called df_clean
+    for cleaning and preparing the data.
+</p>
+
+<h3>Data Visualisation</h3>
+
+<p><strong>4. .plot()</strong></p>
+<p>
+    The plot() method creates charts from DataFrame or Series
+    data. You can use different chart types to understand
+    patterns and compare values.
+</p>
+
+<p><strong>Bar Chart</strong></p>
+
+<pre><code>df["course"].value_counts().plot(kind="bar")</code></pre>
+
+<p>
+    Example: Creates a bar chart showing the number of
+    learners enrolled in each course.
+</p>
+
+<p><strong>Pie Chart</strong></p>
+
+<pre><code>df_clean["course"].value_counts(
+    normalize=True
+).mul(100).round(2).plot(kind="pie")</code></pre>
+
+<p>
+    Example: Displays the percentage distribution of learners
+    across the different courses.
+</p>
+
+<p><strong>Line Chart</strong></p>
+
+<pre><code>df["quiz_score"].plot(kind="line")</code></pre>
+
+<p>
+    Example: Displays quiz scores as a line chart, showing
+    how the values vary across the rows.
+</p>
+
+<h3>String Manipulation</h3>
+
+<p><strong>1. .str.lower()</strong></p>
+<p>
+    Converts all text in a column to lowercase.
+</p>
+
+<pre><code>df["course"].str.lower()</code></pre>
+
+<p>
+    Example: Converts "PYTHON" into "python".
+</p>
+
+<p><strong>2. .str.upper()</strong></p>
+<p>
+    Converts all text in a column to uppercase.
+</p>
+
+<pre><code>df["course"].str.upper()</code></pre>
+
+<p>
+    Example: Converts "python" into "PYTHON".
+</p>
+
+<p><strong>3. .str.title()</strong></p>
+<p>
+    Converts the first letter of each word to uppercase.
+</p>
+
+<pre><code>df["full_name"].str.title()</code></pre>
+
+<p>
+    Example: Converts "john smith" into "John Smith".
+</p>
+
+<p><strong>4. .str.strip()</strong></p>
+<p>
+    Removes unnecessary spaces from the beginning and end
+    of text.
+</p>
+
+<pre><code>df["course"].str.strip()</code></pre>
+
+<p>
+    Example: Changes " Python " into "Python".
+</p>
+
+<p><strong>5. .str.contains()</strong></p>
+<p>
+    Checks whether a column contains a particular word or
+    sequence of characters. It returns True or False.
+</p>
+
+<pre><code>df[df["course"].str.contains("Python", na=False)]</code></pre>
+
+<p>
+    Example: Selects rows where the course contains the word
+    Python. na=False treats missing values as not matching.
+</p>
+
+<p><strong>6. .str.replace()</strong></p>
+<p>
+    Replaces specified characters or text with something else.
+</p>
+
+<pre><code>df["course"].str.replace("Py", "Data", regex=False)</code></pre>
+
+<p>
+    Example: Replaces "Py" with "Data" in course names.
+</p>
+
+<p><strong>7. String concatenation</strong></p>
+<p>
+    Combines text from different columns into one column.
+</p>
+
+<pre><code>df["learner_details"] = (
+    df["full_name"] + " - " + df["course"]
+)</code></pre>
+
+<p>
+    Example: Combines a learner's name and course into one
+    text value, separated by a hyphen.
+</p>
+
+
 </section>
 
 
