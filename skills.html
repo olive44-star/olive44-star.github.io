@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Skills | Olive Okediran</title>
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="skills.css">
 </head>
 
 <body>
@@ -336,6 +336,79 @@ def read_root():
             </tr>
         </table>
     </div>
+
+
+<h3>Getting a Domain Name</h3>
+
+<p>
+    To get a domain name you have to purchase it online.
+    You can use providers like Squarespace and Namecheap.
+</p>
+
+<p>
+    After purchasing the domain name, you have to set
+    it up on GitHub and with your domain provider.
+</p>
+
+<h3>Setting up in GitHub</h3>
+
+<ul>
+    <li>Navigate to your repository on GitHub and click Settings.</li>
+    <li>In the left sidebar, click Pages.</li>
+    <li>Scroll down to Custom domain.</li>
+    <li>Enter your domain name and click Save.</li>
+</ul>
+
+<h3>Updating DNS Records</h3>
+
+<p>
+    Log into your domain provider's dashboard, locate
+    the DNS management section and add the required records.
+</p>
+
+<div class="table-container">
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Host/Name</th>
+            <th>Value/Target</th>
+        </tr>
+        <tr>
+            <td>A</td>
+            <td>@</td>
+            <td>185.199.108.153</td>
+        </tr>
+        <tr>
+            <td>A</td>
+            <td>@</td>
+            <td>185.199.109.153</td>
+        </tr>
+        <tr>
+            <td>A</td>
+            <td>@</td>
+            <td>185.199.110.153</td>
+        </tr>
+        <tr>
+            <td>A</td>
+            <td>@</td>
+            <td>185.199.111.153</td>
+        </tr>
+        <tr>
+            <td>CNAME</td>
+            <td>WWW</td>
+            <td>username.github.io</td>
+        </tr>
+    </table>
+</div>
+
+<h3>Enforce HTTPS</h3>
+
+<ul>
+    <li>Wait for DNS changes to propagate.</li>
+    <li>Return to your repository's Settings and Pages.</li>
+    <li>Check the Enforce HTTPS box.</li>
+</ul>
+
 
 </section>
 
