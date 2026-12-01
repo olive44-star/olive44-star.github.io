@@ -111,3 +111,24 @@ main {
 .table-container tr:nth-child(even) {
     background: #f7f3fc;
 }
+
+
+
+/* ===== CODE EXAMPLE STYLING ===== */
+
+.skill-detail pre {
+    background: #241333;
+    color: #f4eaff;
+    padding: 25px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 20px 0;
+    border-left: 5px solid #7135a0;
+}
+
+.skill-detail pre code {
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre;
+}
