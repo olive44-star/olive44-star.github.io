@@ -74,3 +74,33 @@ main {
     line-height: 1.8;
     margin-bottom: 10px;
 }
+
+
+/* ===== TABLE STYLING ===== */
+
+.skill-detail table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: #ffffff;
+}
+
+.skill-detail th,
+.skill-detail td {
+    border: 1px solid #d8c9e8;
+    padding: 14px;
+    text-align: left;
+}
+
+.skill-detail th {
+    background: #35105f;
+    color: #ffffff;
+}
+
+.skill-detail td {
+    color: #555555;
+}
+
+.skill-detail tr:nth-child(even) {
+    background: #f7f3fc;
+}
