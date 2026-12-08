@@ -724,3 +724,19 @@ width: 100%;
         width: 100%;
     }
 }
+
+
+
+
+
+/* ===== PROFILE PICTURE ===== */
+
+.profile-picture {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 25px auto;
+    border: 4px solid #7135a0;
+}
