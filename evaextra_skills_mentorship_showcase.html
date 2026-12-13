@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvaeXtra Skills Mentorship — Olive Okediran</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cinema: {
+                            950: '#07080b',
+                            900: '#0d0f14',
+                            800: '#151922',
+                            700: '#1f2532',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cinema-950 text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen flex flex-col">
+
+    <!-- Subtle Ambient Background Gradients -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-indigo-600/10 blur-[130px] rounded-full"></div>
+        <div class="absolute top-1/3 right-0 w-[400px] h-[400px] bg-cyan-500/5 blur-[120px] rounded-full"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-cinema-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-semibold tracking-tight text-white text-sm sm:text-base">EvaeXtra</span>
+                    <span class="hidden sm:inline-block text-slate-500 mx-1.5">/</span>
+                    <span class="hidden sm:inline-block text-xs font-mono text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-md">PROJECT SHOWCASE</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Theater Mode Toggle -->
+                <button id="theaterToggleBtn" type="button" onclick="toggleTheaterMode()" 
+                    class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer"
+                    title="Toggle Theater View">
+                    <svg id="theaterIconExpand" class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                    </svg>
+                    <svg id="theaterIconCompress" class="w-4 h-4 text-cyan-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"/>
+                    </svg>
+                    <span id="theaterBtnLabel" class="hidden sm:inline">Theater Mode</span>
+                </button>
+
+                <!-- Share Link Button -->
+                <button type="button" onclick="copyShareLink()"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                    </svg>
+                    <span>Share</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 w-full py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
+        <!-- Player Wrapper (Dynamically resizes in Theater Mode) -->
+        <div id="playerContainer" class="max-w-5xl mx-auto transition-all duration-500 ease-out">
+            
+            <!-- Video Frame with Ambient Glow -->
+            <div class="relative group">
+                <!-- Ambient Cinema Glow -->
+                <div class="absolute -inset-1 sm:-inset-1.5 bg-gradient-to-r from-indigo-500/30 via-purple-500/25 to-cyan-500/30 rounded-2xl sm:rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-500"></div>
+                
+                <!-- Responsive 16:9 Aspect Ratio Container -->
+                <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
+                    <iframe 
+                        id="youtubePlayer"
+                        class="absolute inset-0 w-full h-full"
+                        width="560" 
+                        height="315" 
+                        src="https://www.youtube.com/embed/4-16MGXSMAE?si=subIr1HW5xVk3ISU" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Video Metadata & Interactive Chapters Section -->
+            <div class="mt-6 sm:mt-8 space-y-6">
+                
+                <!-- Title & Channel Header -->
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 pb-6 border-b border-white/10">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+                                Mentorship Demo
+                            </span>
+                            <span class="text-slate-400">Published Dec 9, 2026</span>
+                            <span class="text-slate-600">•</span>
+                            <span class="text-slate-400">4m 20s</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
+                            EvaeXtra Skills Mentorship — Olive Okediran
+                        </h1>
+                    </div>
+
+                    <!-- Channel Badge -->
+                    <div class="flex items-center gap-3 bg-white/[0.04] border border-white/10 rounded-2xl p-3 self-start shrink-0">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center font-bold text-white text-sm shadow-inner">
+                            EX
+                        </div>
+                        <div class="pr-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-sm font-semibold text-white">Evaextradotcom</span>
+                                <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <p class="text-xs text-slate-400">Tech Skills & AI Mentorship</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Chapter / Highlight Pills -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Key Moments & Chapters (Click to Jump)
+                        </h2>
+                        <span id="activeChapterIndicator" class="text-xs font-mono text-cyan-400 hidden sm:inline">Playing from start</span>
+                    </div>
+
+                    <div id="chapterPillsContainer" class="flex flex-wrap gap-2.5">
+                        <button type="button" data-seconds="0" data-label="Intro & Project Overview" onclick="seekToChapter(this)"
+                            class="chapter-pill active group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-500/20 text-indigo-200 border border-indigo-500/40 transition-all cursor-pointer">
+                            <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-200">0:00</span>
+                            <span>Intro & Project Overview</span>
+                        </button>
+
+                        <button type="button" data-seconds="18" data-label="Adaptive AI Study Buddy Demo" onclick="seekToChapter(this)"
+                            class="chapter-pill group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer">
+                            <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 group-hover:bg-cyan-500/20">0:18</span>
+                            <span>Adaptive AI Study Buddy Demo</span>
+                        </button>
+
+                        <button type="button" data-seconds="85" data-label="Cross-Subject Switching" onclick="seekToChapter(this)"
+                            class="chapter-pill group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer">
+                            <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 group-hover:bg-cyan-500/20">1:25</span>
+                            <span>Cross-Subject Switching</span>
+                        </button>
+
+                        <button type="button" data-seconds="140" data-label="Frontend & Backend Tech Stack" onclick="seekToChapter(this)"
+                            class="chapter-pill group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer">
+                            <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 group-hover:bg-cyan-500/20">2:20</span>
+                            <span>Frontend & Backend Tech Stack</span>
+                        </button>
+
+                        <button type="button" data-seconds="207" data-label="Career & Mentorship Info" onclick="seekToChapter(this)"
+                            class="chapter-pill group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer">
+                            <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 group-hover:bg-cyan-500/20">3:27</span>
+                            <span>Career & Mentorship Info</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Structured Summary Cards Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+                    
+                    <!-- Featured Project Card -->
+                    <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <div class="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Featured Project</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-2">
+                                Adaptive AI-Powered Educational Study Buddy
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                An intelligent, interactive learning companion built during the EvaeXtra mentorship program. Designed to personalize explanations, adapt dynamically across multiple academic subjects, and provide structured study assistance while maintaining strict educational guardrails.
+                            </p>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2 text-xs text-slate-400">
+                            <span class="inline-flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-lg">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                Multi-Subject Context
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-lg">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                                Real-time Responses
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills Card -->
+                    <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-6 backdrop-blur-sm space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono uppercase tracking-wider text-indigo-400">Architecture & Skills</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <p class="text-xs font-mono text-slate-400 mb-2">FRONTEND DEVELOPMENT</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800/90 text-slate-200 border border-white/10">HTML5</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800/90 text-slate-200 border border-white/10">CSS3</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-800/90 text-slate-200 border border-white/10">JavaScript (ES6+)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-mono text-slate-400 mb-2">BACKEND & AI ENGINEERING</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-indigo-500/15 text-indigo-200 border border-indigo-500/25">FastAPI</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-indigo-500/15 text-indigo-200 border border-indigo-500/25">Async Data Handling</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-cyan-500/15 text-cyan-200 border border-cyan-500/25">Prompt Engineering</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-cyan-500/15 text-cyan-200 border border-cyan-500/25">LLM Integration</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-purple-500/15 text-purple-200 border border-purple-500/25">AI Security & Guardrails</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collapsible Description & Mentorship Contact Card -->
+                <div class="rounded-2xl bg-white/[0.03] border border-white/10 overflow-hidden">
+                    <button type="button" onclick="toggleDescription()" 
+                        class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-white/[0.02] transition-colors cursor-pointer">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-semibold text-white">About EvaeXtra Mentorship & Contact Details</span>
+                            <span class="hidden sm:inline-block text-xs font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded-md">Connect with the team</span>
+                        </div>
+                        <svg id="descChevron" class="w-5 h-5 text-slate-400 transform rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+
+                    <div id="descriptionContent" class="px-6 pb-6 pt-2 border-t border-white/10 space-y-4">
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Watch Olive Okediran demonstrate full-stack AI engineering skills acquired through the EvaeXtra Skills Mentorship program. Interested in building real-world AI and Agentic AI applications with hands-on mentorship? Reach out directly using the details below:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Email Box -->
+                            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-cinema-900/90 border border-white/10">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="p-2 rounded-lg bg-indigo-500/15 text-indigo-400 shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="truncate">
+                                        <p class="text-[11px] font-mono text-slate-400 uppercase">Email Inquiry</p>
+                                        <a href="mailto:info@evaextra.com" class="text-sm font-medium text-white hover:text-indigo-300 transition-colors">info@evaextra.com</a>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyText('info@evaextra.com', 'Email address copied!')" 
+                                    class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors shrink-0 cursor-pointer">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <!-- WhatsApp Box -->
+                            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-cinema-900/90 border border-white/10">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="p-2 rounded-lg bg-emerald-500/15 text-emerald-400 shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="truncate">
+                                        <p class="text-[11px] font-mono text-slate-400 uppercase">WhatsApp</p>
+                                        <span class="text-sm font-medium text-white">+44 7521 841870</span>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyText('+44 7521 841870', 'WhatsApp number copied!')" 
+                                    class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors shrink-0 cursor-pointer">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hashtags -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded-full">#Techskills</span>
+                            <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded-full">#evaextraskills</span>
+                            <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 rounded-full">#AI</span>
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 border border-purple-500/20 px-2.5 py-1 rounded-full">#AgenticAI</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-6 px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© 2026 EvaeXtra Skills Mentorship • Olive Okediran Showcase</p>
+            <p class="font-mono">Built for Interactive Video Presentation</p>
+        </div>
+    </footer>
+
+    <!-- Non-blocking Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/95 border border-indigo-500/40 text-white text-xs font-medium shadow-2xl backdrop-blur-md">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toastMessage">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        const BASE_EMBED_URL = "https://www.youtube.com/embed/4-16MGXSMAE?si=subIr1HW5xVk3ISU";
+        let isTheaterMode = false;
+        let isDescriptionOpen = true;
+        let toastTimeout = null;
+// ... existing code ... -->
+        function copyShareLink() {
+            const shareUrl = "https://youtu.be/4-16MGXSMAE?si=subIr1HW5xVk3ISU";
+            copyText(shareUrl, "Video share link copied to clipboard!");
+        }
+// ... existing code ... -->
