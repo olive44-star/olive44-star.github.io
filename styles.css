@@ -640,6 +640,25 @@ width: 100%;
     display: inline-block;
     margin-bottom: 5px;
 }
+/* Showcase Button */
+
+.showcase-button {
+    display: inline-block;
+    background: #7135a0;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 18px;
+    transition: 0.3s ease;
+}
+
+.showcase-button:hover {
+    background: #54217c;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(53, 16, 95, 0.2);
+}
 
 /* Mobile layout */
 @media (max-width: 650px) {
